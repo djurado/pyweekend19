@@ -1,0 +1,221 @@
+---
+import '@fontsource/jersey-10/400.css';
+import '@fontsource/press-start-2p/400.css';
+import '@fontsource-variable/space-grotesk';
+import '../styles/global.css';
+
+import { getImage } from 'astro:assets';
+import banner from '../assets/banner.png';
+import { INSTAGRAM_PYWEEKEND } from '../lib/juegos';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const {
+  titulo,
+  descripcion = 'Videojuegos hechos en Godot por estudiantes en la 19.ª edición de PyWeekend, inspirados en leyendas urbanas del Ecuador.',
+} = Astro.props;
+
+const tituloCompleto = titulo ? `${titulo} · PyWeekend XIX` : 'PyWeekend XIX · Leyendas del Ecuador en Godot';
+const og = await getImage({ src: banner, width: 1200, format: 'jpeg', quality: 82 });
+const ogUrl = new URL(og.src, Astro.site ?? Astro.url).href;
+const canonica = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#110c2b" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:url" content={canonica} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="barra">
+      <div class="contenedor barra__fila">
+        <a class="marca" href="/" aria-label="PyWeekend XIX, inicio">
+          <span class="marca__py">PY</span><span class="marca__wk">WEEKEND</span>
+          <span class="marca__ed hud">XIX</span>
+        </a>
+        <nav aria-label="Principal">
+          <ul class="menu">
+            <li><a href="/#juegos">Juegos</a></li>
+            <li><a href="/#leyendas">Leyendas</a></li>
+            <li><a href="/#acerca">PyWeekend</a></li>
+            <li>
+              <a href={INSTAGRAM_PYWEEKEND} target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="pie">
+      <div class="pie__suelo" aria-hidden="true"></div>
+      <div class="contenedor pie__fila">
+        <div>
+          <p class="pie__marca">PyWeekend XIX · Edición 19</p>
+          <p class="pie__texto">
+            Juegos creados por estudiantes con <a href="https://godotengine.org" target="_blank" rel="noopener">Godot Engine</a>.
+            Cada juego pertenece a su equipo.
+          </p>
+        </div>
+        <div class="pie__tags hud">
+          <span>#PyWeekend19</span>
+          <span>#LeyendasUrbanasEC</span>
+          <a href={INSTAGRAM_PYWEEKEND} target="_blank" rel="noopener">@pyweekend_fdp</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .saltar {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: var(--oro);
+    color: var(--noche-950);
+    font-weight: 700;
+  }
+  .saltar:focus {
+    top: 1rem;
+  }
+
+  .barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--noche-950) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: var(--px) solid var(--noche-700);
+  }
+  .barra__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+  }
+
+  .marca {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.05em;
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    font-size: 1.9rem;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 var(--madera-oscura);
+  }
+  .marca__py {
+    color: var(--oro);
+  }
+  .marca__wk {
+    color: var(--texto);
+  }
+  .marca__ed {
+    margin-left: 0.6em;
+    padding: 0.35em 0.5em 0.25em;
+    color: var(--noche-950);
+    background: var(--oro);
+    text-shadow: none;
+    align-self: center;
+  }
+  .marca:hover .marca__wk {
+    color: var(--oro-claro);
+  }
+
+  .menu {
+    display: flex;
+    gap: clamp(0.75rem, 2.5vw, 1.75rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--f-titulo);
+    font-weight: 500;
+    font-size: 1.35rem;
+  }
+  .menu a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .menu a:hover {
+    color: var(--oro);
+  }
+
+  @media (max-width: 640px) {
+    .barra__fila {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      padding-block: 0.6rem;
+    }
+    .menu {
+      font-size: 1.2rem;
+    }
+    .marca {
+      font-size: 1.6rem;
+    }
+  }
+
+  .pie {
+    margin-top: 6rem;
+    background: var(--noche-950);
+  }
+  .pie__suelo {
+    height: 24px;
+    /* adoquines pixelados como la calle del banner */
+    background:
+      linear-gradient(90deg, var(--noche-700) 2px, transparent 2px) 0 0 / 32px 12px,
+      linear-gradient(0deg, var(--noche-700) 2px, transparent 2px) 0 0 / 32px 12px,
+      linear-gradient(90deg, var(--noche-700) 2px, transparent 2px) 16px 12px / 32px 12px,
+      var(--noche-600);
+  }
+  .pie__fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 2.5rem 3rem;
+  }
+  .pie__marca {
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--oro);
+  }
+  .pie__texto {
+    color: var(--texto-suave);
+    max-width: 52ch;
+    margin-top: 0.4rem;
+  }
+  .pie__tags {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: var(--texto-suave);
+  }
+</style>

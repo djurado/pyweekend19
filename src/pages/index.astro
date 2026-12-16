@@ -1,0 +1,469 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import GameCard from '../components/GameCard.astro';
+import PixelIcon from '../components/PixelIcon.astro';
+import banner from '../assets/banner.png';
+import { juegos, INSTAGRAM_PYWEEKEND } from '../lib/juegos';
+import { leyendas } from '../data/leyendas';
+
+// Leyendas que tienen al menos un juego, ordenadas por cantidad de juegos
+// ("por revelar" siempre al final).
+const conteo = new Map<string, number>();
+for (const j of juegos) conteo.set(j.leyenda.slug, (conteo.get(j.leyenda.slug) ?? 0) + 1);
+const leyendasUsadas = leyendas
+  .filter((l) => conteo.has(l.slug))
+  .sort((a, b) => {
+    if (a.slug === 'por-revelar') return 1;
+    if (b.slug === 'por-revelar') return -1;
+    return (conteo.get(b.slug) ?? 0) - (conteo.get(a.slug) ?? 0);
+  });
+const leyendasReales = leyendasUsadas.filter((l) => l.slug !== 'por-revelar').length;
+const slugs = juegos.map((j) => j.slug);
+---
+
+<Base>
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="titulo-hero">
+    <div class="hero__marco">
+      <Image
+        src={banner}
+        alt="PyWeekend, 19.ª edición: una calle colonial de noche en pixel art con Cantuña pactando con el diablo y la Dama Tapada como un fantasma azul."
+        widths={[640, 1080, 1600, 2172]}
+        sizes="(max-width: 1400px) 100vw, 1400px"
+        loading="eager"
+        fetchpriority="high"
+        class="hero__img"
+      />
+      <a class="hero__start" href="#juegos" aria-label="Start game: ir a los juegos"></a>
+    </div>
+
+    <div class="contenedor hero__info">
+      <div>
+        <p class="hud hero__kicker">Hackathon estudiantil · Hecho en Godot</p>
+        <h1 id="titulo-hero">
+          Leyendas del Ecuador, <span>convertidas en videojuegos</span>
+        </h1>
+        <p class="hero__bajada">
+          En un solo fin de semana, {juegos.length} equipos de estudiantes tomaron los mitos que nos contaban de niños
+          y los convirtieron en juegos que puedes jugar aquí mismo, desde tu navegador.
+        </p>
+        <div class="hero__acciones">
+          <a class="btn" href="#juegos"><span class="play"></span>Start game</a>
+          <a class="btn btn--sec" href="#leyendas">Ver las leyendas</a>
+        </div>
+      </div>
+
+      <dl class="stats px-caja" aria-label="La edición en números">
+        <div class="stats__barra" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="stat"><dt class="hud">Juegos</dt><dd>{juegos.length}</dd></div>
+        <div class="stat"><dt class="hud">Leyendas</dt><dd>{leyendasReales}+</dd></div>
+        <div class="stat"><dt class="hud">Motor</dt><dd>Godot</dd></div>
+        <div class="stat"><dt class="hud">Edición</dt><dd>XIX</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= JUEGOS ================= -->
+  <section id="juegos" class="contenedor seccion" aria-labelledby="titulo-juegos">
+    <h2 id="titulo-juegos" class="seccion-titulo">Selecciona tu juego</h2>
+    <p class="seccion-intro">
+      Todos se juegan en el navegador, mejor desde una computadora con teclado. Filtra por leyenda o deja que el
+      destino elija por ti.
+    </p>
+
+    <div class="filtros" role="toolbar" aria-label="Filtrar juegos por leyenda">
+      <button type="button" class="filtro chip" aria-pressed="true" data-filtro="todas">
+        Todas <span class="filtro__n hud">{juegos.length}</span>
+      </button>
+      {
+        leyendasUsadas.map((l) => (
+          <button type="button" class="filtro chip" aria-pressed="false" data-filtro={l.slug} style={`--c: ${l.tono}`}>
+            {l.nombre} <span class="filtro__n hud">{conteo.get(l.slug)}</span>
+          </button>
+        ))
+      }
+      <button type="button" class="btn btn--sec azar" id="azar" data-slugs={JSON.stringify(slugs)}>
+        ? Juego al azar
+      </button>
+    </div>
+    <p class="sr-only" aria-live="polite" id="estado-filtro"></p>
+
+    <ul class="rejilla" id="rejilla">
+      {juegos.map((j, i) => <GameCard juego={j} nivel={i + 1} />)}
+    </ul>
+  </section>
+
+  <!-- ================= LEYENDAS ================= -->
+  <section id="leyendas" class="contenedor seccion" aria-labelledby="titulo-leyendas">
+    <h2 id="titulo-leyendas" class="seccion-titulo">Bestiario de leyendas</h2>
+    <p class="seccion-intro">
+      Diablos que pactan en la madrugada, damas con velo, duendes de sombrero gigante y tesoros que nadie encontró.
+      Estas son las historias detrás de los juegos.
+    </p>
+
+    <div class="bestiario">
+      {
+        leyendasUsadas.map((l) => (
+          <article class="ficha px-caja" style={`--tono: ${l.tono}; --borde: color-mix(in srgb, ${l.tono} 55%, var(--noche-600))`}>
+            <div class="ficha__icono" aria-hidden="true">
+              <PixelIcon leyenda={l} size={72} />
+            </div>
+            <div class="ficha__texto">
+              <h3>{l.nombre}</h3>
+              <p class="hud ficha__lugar">{l.lugar}</p>
+              <p>{l.resumen}</p>
+              <button type="button" class="ficha__btn" data-ir-filtro={l.slug}>
+                {conteo.get(l.slug) === 1 ? 'Ver 1 juego' : `Ver ${conteo.get(l.slug)} juegos`} <span aria-hidden="true">▶</span>
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ================= ACERCA ================= -->
+  <section id="acerca" class="contenedor seccion" aria-labelledby="titulo-acerca">
+    <h2 id="titulo-acerca" class="seccion-titulo">¿Qué es PyWeekend?</h2>
+    <div class="acerca">
+      <div class="acerca__texto">
+        <p>
+          PyWeekend es una hackathon de fin de semana en la que estudiantes forman equipos y construyen un proyecto
+          desde cero. En su <strong>19.ª edición</strong>, el reto fue convertir las <strong>leyendas urbanas del
+          Ecuador</strong> en videojuegos hechos con el motor <strong>Godot</strong>.
+        </p>
+        <p>
+          Cada equipo diseñó la historia, programó la lógica, dibujó o eligió el arte y publicó su juego en la web. El
+          resultado: {juegos.length} formas distintas de volver a contar historias que pasan de generación en
+          generación.
+        </p>
+        <a class="btn btn--sec" href={INSTAGRAM_PYWEEKEND} target="_blank" rel="noopener">
+          Síguenos en Instagram <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <ol class="pasos">
+        <li class="paso px-caja"><span class="paso__n hud">01</span><strong>Elige una leyenda</strong><span>Un mito, un espanto o un tesoro perdido del Ecuador.</span></li>
+        <li class="paso px-caja"><span class="paso__n hud">02</span><strong>Construye en Godot</strong><span>Escenas, personajes y lógica en un solo fin de semana.</span></li>
+        <li class="paso px-caja"><span class="paso__n hud">03</span><strong>Publica y comparte</strong><span>El juego queda en la web para que cualquiera lo juegue.</span></li>
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('.filtro');
+  const tarjetas = document.querySelectorAll<HTMLLIElement>('#rejilla .tarjeta');
+  const estado = document.getElementById('estado-filtro');
+
+  function filtrar(slug: string, actualizarUrl = true) {
+    let visibles = 0;
+    tarjetas.forEach((t) => {
+      const mostrar = slug === 'todas' || t.dataset.leyenda === slug;
+      t.hidden = !mostrar;
+      if (mostrar) visibles++;
+    });
+    botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === slug)));
+    if (estado) estado.textContent = `${visibles} ${visibles === 1 ? 'juego' : 'juegos'}`;
+    if (actualizarUrl) {
+      const url = new URL(location.href);
+      if (slug === 'todas') url.searchParams.delete('leyenda');
+      else url.searchParams.set('leyenda', slug);
+      history.replaceState(null, '', url);
+    }
+  }
+
+  botones.forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro ?? 'todas')));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-ir-filtro]').forEach((b) =>
+    b.addEventListener('click', () => {
+      filtrar(b.dataset.irFiltro ?? 'todas');
+      document.getElementById('juegos')?.scrollIntoView({ behavior: 'smooth' });
+    }),
+  );
+
+  const azar = document.getElementById('azar') as HTMLButtonElement | null;
+  azar?.addEventListener('click', () => {
+    const slugs: string[] = JSON.parse(azar.dataset.slugs ?? '[]');
+    if (slugs.length) location.href = `/juegos/${slugs[Math.floor(Math.random() * slugs.length)]}/`;
+  });
+
+  const inicial = new URL(location.href).searchParams.get('leyenda');
+  if (inicial && document.querySelector(`.filtro[data-filtro="${CSS.escape(inicial)}"]`)) filtrar(inicial, false);
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero__marco {
+    position: relative;
+    max-width: 1400px;
+    margin-inline: auto;
+    border-bottom: var(--px) solid var(--oro);
+    box-shadow: 0 var(--px) 0 0 var(--madera-oscura);
+  }
+  :global(.hero__img) {
+    width: 100%;
+    height: auto;
+  }
+  /* zona clicable encima del botón "START GAME" pintado en el banner */
+  .hero__start {
+    position: absolute;
+    left: 39.7%;
+    top: 52.2%;
+    width: 24.7%;
+    height: 16.9%;
+    border-radius: 6px;
+    transition: box-shadow 0.15s, background 0.15s;
+  }
+  .hero__start:hover,
+  .hero__start:focus-visible {
+    outline: none;
+    background: #ffffff14;
+    box-shadow: 0 0 0 3px var(--oro), 0 0 32px 6px #ffcc2e88;
+  }
+
+  .hero__info {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) 1rem;
+  }
+  .hero__kicker {
+    color: var(--fantasma);
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: clamp(2.9rem, 6.6vw, 5rem);
+    color: var(--texto);
+    text-shadow: 4px 4px 0 var(--noche-950);
+  }
+  h1 span {
+    color: var(--oro);
+    text-shadow:
+      4px 4px 0 var(--madera-oscura),
+      -2px -2px 0 var(--madera-oscura);
+  }
+  .hero__bajada {
+    margin-top: 1.25rem;
+    max-width: 56ch;
+    font-size: 1.15rem;
+    color: var(--texto-suave);
+  }
+  .hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* ---------- HUD de números (como la barra tricolor del banner) ---------- */
+  .stats {
+    --fondo: var(--noche-950);
+    --borde: var(--violeta-400);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1.5rem;
+    margin: 0;
+    padding: 1.5rem;
+  }
+  .stats__barra {
+    grid-column: 1 / -1;
+    display: flex;
+    height: 14px;
+    box-shadow: 0 0 0 3px var(--noche-600);
+  }
+  .stats__barra span:nth-child(1) {
+    flex: 2;
+    background: var(--ec-amarillo);
+  }
+  .stats__barra span:nth-child(2) {
+    flex: 1;
+    background: var(--ec-azul);
+  }
+  .stats__barra span:nth-child(3) {
+    flex: 1;
+    background: var(--ec-rojo);
+  }
+  .stat dt {
+    color: var(--texto-suave);
+  }
+  .stat dd {
+    margin: 0.3rem 0 0;
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    font-size: 2.9rem;
+    line-height: 1;
+    color: var(--oro);
+    text-shadow: 3px 3px 0 var(--madera-oscura);
+  }
+
+  @media (max-width: 860px) {
+    .hero__info {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Secciones ---------- */
+  .seccion {
+    padding-top: clamp(4rem, 8vw, 6rem);
+    scroll-margin-top: 64px;
+  }
+
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 2.5rem;
+  }
+  .filtro {
+    font: 400 1.3rem var(--f-titulo);
+    line-height: 1;
+    cursor: pointer;
+    border: 0;
+    transition: transform 0.1s steps(2);
+  }
+  .filtro:hover {
+    transform: translateY(-2px);
+  }
+  .filtro[aria-pressed='true'] {
+    color: var(--noche-950);
+    background: var(--oro);
+    box-shadow:
+      0 -2px 0 0 var(--oro),
+      0 2px 0 0 var(--oro),
+      -2px 0 0 0 var(--oro),
+      2px 0 0 0 var(--oro),
+      0 5px 0 0 var(--madera-oscura);
+  }
+  .filtro__n {
+    opacity: 0.75;
+    font-size: 0.55rem;
+  }
+  .azar {
+    margin-left: auto;
+  }
+  @media (max-width: 640px) {
+    .azar {
+      margin-left: 0;
+    }
+  }
+
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2.25rem 1.75rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ---------- Bestiario ---------- */
+  .bestiario {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+  .ficha {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+  .ficha__icono {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--tono) 45%, transparent), transparent 70%);
+  }
+  .ficha h3 {
+    font-size: 1.9rem;
+    color: var(--texto);
+  }
+  .ficha__lugar {
+    margin: 0.4rem 0 0.75rem;
+    color: var(--tono);
+    filter: brightness(1.3);
+  }
+  .ficha__texto > p:not(.ficha__lugar) {
+    color: var(--texto-suave);
+    font-size: 0.98rem;
+  }
+  .ficha__btn {
+    margin-top: 1rem;
+    padding: 0;
+    font: 400 1.35rem var(--f-titulo);
+    color: var(--oro);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .ficha__btn:hover {
+    color: var(--oro-claro);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 480px) {
+    .bestiario {
+      grid-template-columns: 1fr;
+    }
+    .ficha {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Acerca ---------- */
+  .acerca {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .acerca__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    align-items: flex-start;
+    font-size: 1.1rem;
+  }
+  .acerca__texto strong {
+    color: var(--oro);
+  }
+  .acerca__texto .btn {
+    margin-top: 0.75rem;
+  }
+  .pasos {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .paso {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    padding: 1.1rem 1.25rem;
+  }
+  .paso__n {
+    grid-row: span 2;
+    align-self: center;
+    padding: 0.6em 0.5em;
+    color: var(--noche-950);
+    background: var(--fantasma);
+  }
+  .paso strong {
+    font-family: var(--f-titulo);
+    font-size: 1.55rem;
+  }
+  .paso span:last-child {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 860px) {
+    .acerca {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

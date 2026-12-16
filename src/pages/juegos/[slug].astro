@@ -1,0 +1,464 @@
+---
+import Base from '../../layouts/Base.astro';
+import PixelIcon from '../../components/PixelIcon.astro';
+import { juegos, INSTAGRAM_PYWEEKEND, type Juego } from '../../lib/juegos';
+
+export function getStaticPaths() {
+  return juegos.map((juego, i) => ({
+    params: { slug: juego.slug },
+    props: {
+      juego,
+      nivel: i + 1,
+      anterior: juegos[(i - 1 + juegos.length) % juegos.length],
+      siguiente: juegos[(i + 1) % juegos.length],
+    },
+  }));
+}
+
+interface Props {
+  juego: Juego;
+  nivel: number;
+  anterior: Juego;
+  siguiente: Juego;
+}
+
+const { juego, nivel, anterior, siguiente } = Astro.props;
+const { leyenda } = juego;
+const otrosDeLaLeyenda = juegos.filter((j) => j.leyenda.slug === leyenda.slug && j.slug !== juego.slug);
+---
+
+<Base
+  titulo={juego.titulo}
+  descripcion={`${juego.titulo}, del equipo ${juego.equipo}: un juego en Godot inspirado en ${leyenda.nombre}. Juégalo gratis en tu navegador.`}
+>
+  <article class="contenedor ficha-juego" style={`--tono: ${leyenda.tono}`}>
+    <a class="volver" href="/#juegos"><span aria-hidden="true">◀</span> Todos los juegos</a>
+
+    <header class="cabecera">
+      <p class="hud cabecera__nivel">Nivel {String(nivel).padStart(2, '0')} / {juegos.length}</p>
+      <h1>{juego.titulo}</h1>
+      <div class="cabecera__meta">
+        <span class="equipo">Equipo <strong>{juego.equipo}</strong></span>
+        <a class="chip hud" style={`--c: ${leyenda.tono}`} href={`/?leyenda=${leyenda.slug}#juegos`}>{leyenda.nombre}</a>
+        {juego.premio && <span class="premio hud">★ {juego.premio}</span>}
+      </div>
+    </header>
+
+    <!-- ============ Reproductor ============ -->
+    <section class="consola" aria-label="Jugar">
+      <div class="pantalla" id="pantalla" data-src={juego.linkJuego} data-titulo={juego.titulo}>
+        <div class="pantalla__portada" id="portada">
+          <PixelIcon leyenda={leyenda} size={128} class="pantalla__icono" />
+          <button type="button" class="btn" id="iniciar">
+            <span class="play"></span>Start game
+          </button>
+          <p class="pantalla__nota">
+            {juego.descargaMb && <>Descarga aprox. <strong>{juego.descargaMb} MB</strong> · </>}
+            Mejor en computadora con teclado
+          </p>
+        </div>
+      </div>
+
+      <div class="controles">
+        <p class="controles__tip hud">Haz clic dentro del juego para usar el teclado</p>
+        <div class="controles__btns">
+          <button type="button" class="btn btn--sec" id="pantalla-completa" disabled>⛶ Pantalla completa</button>
+          <button type="button" class="btn btn--sec" id="reiniciar" disabled>↻ Reiniciar</button>
+          <a class="btn btn--sec" href={juego.linkJuego} target="_blank" rel="noopener">Abrir en pestaña nueva ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Info ============ -->
+    <div class="info">
+      <div class="info__col">
+        <section class="bloque px-caja" aria-labelledby="t-leyenda">
+          <div class="bloque__cab">
+            <PixelIcon leyenda={leyenda} size={48} />
+            <div>
+              <h2 id="t-leyenda">La leyenda: {leyenda.nombre}</h2>
+              <p class="hud bloque__lugar">{leyenda.lugar}</p>
+            </div>
+          </div>
+          <p>{leyenda.resumen}</p>
+        </section>
+
+        <section class="bloque px-caja" aria-labelledby="t-equipo">
+          <h2 id="t-equipo">El equipo: {juego.equipo}</h2>
+          {
+            juego.integrantes.length > 0 ? (
+              <ul class="integrantes">
+                {juego.integrantes.map((p) => (
+                  <li>
+                    {p.instagram ? (
+                      <a href={p.instagram} target="_blank" rel="noopener">
+                        {p.nombre}
+                      </a>
+                    ) : (
+                      <span>{p.nombre}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="tenue">Conoce al equipo en el reel del juego en Instagram.</p>
+            )
+          }
+        </section>
+
+        {
+          otrosDeLaLeyenda.length > 0 && (
+            <section class="bloque px-caja" aria-labelledby="t-otros">
+              <h2 id="t-otros">Otras versiones de {leyenda.nombre}</h2>
+              <ul class="otros">
+                {otrosDeLaLeyenda.map((o) => (
+                  <li>
+                    <a href={`/juegos/${o.slug}/`}>{o.titulo}</a> <span class="tenue">· {o.equipo}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="info__col" aria-labelledby="t-reel">
+        <section class="bloque px-caja reel">
+          <h2 id="t-reel">El reel</h2>
+          {
+            juego.reelEmbed ? (
+              <iframe
+                class="reel__iframe"
+                src={juego.reelEmbed}
+                title={`Reel de ${juego.titulo} en Instagram`}
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture"
+              />
+            ) : (
+              <div class="reel__vacio">
+                <p>
+                  El video de este juego está en la cuenta oficial de PyWeekend.
+                </p>
+                <a class="btn btn--sec" href={juego.linkReel ?? INSTAGRAM_PYWEEKEND} target="_blank" rel="noopener">
+                  Ver en Instagram ↗
+                </a>
+              </div>
+            )
+          }
+        </section>
+      </aside>
+    </div>
+
+    <!-- ============ Navegación ============ -->
+    <nav class="niveles" aria-label="Otros juegos">
+      <a class="nivel nivel--prev px-caja" href={`/juegos/${anterior.slug}/`}>
+        <span class="hud">◀ Nivel anterior</span>
+        <strong>{anterior.titulo}</strong>
+      </a>
+      <a class="nivel nivel--sig px-caja" href={`/juegos/${siguiente.slug}/`}>
+        <span class="hud">Siguiente nivel ▶</span>
+        <strong>{siguiente.titulo}</strong>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<script>
+  const pantalla = document.getElementById('pantalla') as HTMLDivElement;
+  const iniciar = document.getElementById('iniciar') as HTMLButtonElement;
+  const btnCompleta = document.getElementById('pantalla-completa') as HTMLButtonElement;
+  const btnReiniciar = document.getElementById('reiniciar') as HTMLButtonElement;
+  let iframe: HTMLIFrameElement | null = null;
+
+  function cargar() {
+    const src = pantalla.dataset.src!;
+    iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = `Juego: ${pantalla.dataset.titulo}`;
+    iframe.allow = 'fullscreen; autoplay; gamepad; clipboard-write; cross-origin-isolated';
+    iframe.allowFullscreen = true;
+    iframe.className = 'pantalla__juego';
+    iframe.addEventListener('load', () => iframe?.focus());
+    pantalla.replaceChildren(iframe);
+    pantalla.classList.add('activa');
+    btnCompleta.disabled = false;
+    btnReiniciar.disabled = false;
+  }
+
+  iniciar.addEventListener('click', cargar);
+
+  btnCompleta.addEventListener('click', () => {
+    const el = pantalla as HTMLElement & { webkitRequestFullscreen?: () => void };
+    if (el.requestFullscreen) el.requestFullscreen().then(() => iframe?.focus()).catch(() => {});
+    else el.webkitRequestFullscreen?.();
+  });
+
+  btnReiniciar.addEventListener('click', () => {
+    if (iframe) iframe.src = pantalla.dataset.src!;
+  });
+</script>
+
+<style>
+  .ficha-juego {
+    padding-top: 2rem;
+  }
+  .volver {
+    font-family: var(--f-titulo);
+    font-size: 1.35rem;
+    color: var(--texto-suave);
+    text-decoration: none;
+  }
+  .volver:hover {
+    color: var(--oro);
+  }
+
+  .cabecera {
+    margin: 1.75rem 0 2rem;
+  }
+  .cabecera__nivel {
+    color: var(--fantasma);
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: clamp(2.9rem, 7.5vw, 5.4rem);
+    color: var(--oro);
+    text-shadow:
+      4px 4px 0 var(--madera-oscura),
+      -2px -2px 0 var(--madera-oscura);
+  }
+  .cabecera__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.1rem;
+  }
+  .cabecera__meta .chip {
+    text-decoration: none;
+  }
+  .equipo {
+    font-size: 1.15rem;
+    color: var(--texto-suave);
+  }
+  .equipo strong {
+    color: var(--texto);
+  }
+  .premio {
+    padding: 0.5em 0.7em;
+    color: var(--noche-950);
+    background: var(--oro);
+  }
+
+  /* ---------- Consola / reproductor ---------- */
+  .consola {
+    padding: clamp(0.6rem, 1.5vw, 1rem);
+    background: linear-gradient(180deg, var(--noche-600), var(--noche-700));
+    box-shadow:
+      0 calc(var(--px) * -1) 0 0 var(--oro),
+      0 var(--px) 0 0 var(--oro),
+      calc(var(--px) * -1) 0 0 0 var(--oro),
+      var(--px) 0 0 0 var(--oro),
+      0 calc(var(--px) * 4) 0 0 var(--madera-oscura);
+  }
+  .pantalla {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background:
+      radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tono) 40%, transparent), transparent 60%),
+      var(--noche-950);
+    overflow: hidden;
+  }
+  .pantalla:fullscreen {
+    aspect-ratio: auto;
+    width: 100vw;
+    height: 100vh;
+  }
+  .pantalla__portada {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    text-align: center;
+  }
+  /* líneas de TV retro */
+  .pantalla__portada::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, #0000 0 3px, #0003 3px 4px);
+  }
+  :global(.pantalla__icono) {
+    width: clamp(72px, 14vw, 128px);
+    height: auto;
+    filter: drop-shadow(0 0 24px color-mix(in srgb, var(--tono) 70%, transparent));
+    animation: flotar 2.4s steps(6) infinite alternate;
+  }
+  @keyframes flotar {
+    to {
+      transform: translateY(-10px);
+    }
+  }
+  .pantalla__nota {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+  }
+  .pantalla__nota strong {
+    color: var(--texto);
+  }
+  :global(.pantalla__juego) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+  }
+
+  .controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1rem 0.25rem 0.4rem;
+  }
+  .controles__tip {
+    color: var(--texto-suave);
+  }
+  .controles__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+  }
+  .controles .btn {
+    font-size: 1.15rem;
+  }
+  .controles .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+  }
+
+  /* ---------- Info ---------- */
+  .info {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.25rem;
+    margin-top: 4rem;
+  }
+  .info__col {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+  .bloque {
+    --borde: var(--noche-600);
+    padding: 1.5rem;
+  }
+  .bloque h2 {
+    font-size: 1.9rem;
+    color: var(--oro);
+    margin-bottom: 0.9rem;
+  }
+  .bloque__cab {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .bloque__cab h2 {
+    margin-bottom: 0.3rem;
+  }
+  .bloque__lugar {
+    color: var(--tono);
+    filter: brightness(1.3);
+  }
+  .bloque > p {
+    color: var(--texto-suave);
+  }
+  .integrantes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.05rem;
+  }
+  .otros {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .tenue {
+    color: var(--texto-suave);
+  }
+
+  .reel__iframe {
+    width: 100%;
+    max-width: 420px;
+    height: 720px;
+    margin-inline: auto;
+    border: 0;
+    background: #fff;
+  }
+  .reel__vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    color: var(--texto-suave);
+    background: repeating-linear-gradient(135deg, var(--noche-800) 0 10px, var(--noche-900) 10px 20px);
+  }
+
+  @media (max-width: 860px) {
+    .info {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Navegación entre niveles ---------- */
+  .niveles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+    margin-top: 4rem;
+  }
+  .nivel {
+    --borde: var(--noche-600);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    color: var(--texto);
+    text-decoration: none;
+    transition: transform 0.1s steps(2);
+  }
+  .nivel:hover {
+    --borde: var(--oro);
+    color: var(--oro);
+    transform: translateY(-3px);
+  }
+  .nivel .hud {
+    color: var(--texto-suave);
+  }
+  .nivel strong {
+    font-family: var(--f-titulo);
+    font-size: 1.75rem;
+  }
+  .nivel--sig {
+    text-align: right;
+    align-items: flex-end;
+  }
+  @media (max-width: 560px) {
+    .niveles {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

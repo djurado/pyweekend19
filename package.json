@@ -1,0 +1,22 @@
+{
+  "name": "pyweekend-xix",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vitrina de los juegos en Godot de la 19.ª edición de PyWeekend: leyendas urbanas del Ecuador.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/jersey-10": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "astro": "^5.18.2",
+    "csv-parse": "^7.0.3"
+  }
+}
