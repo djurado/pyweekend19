@@ -1,6 +1,7 @@
 # PyWeekend XIX · Leyendas del Ecuador en Godot
 
-Vitrina web de los juegos creados por estudiantes en la 19.ª edición de PyWeekend.
+Vitrina web de los juegos creados desde cero en Godot por estudiantes de Fundamentos de Programación
+durante las 3 semanas de la 19.ª edición de PyWeekend.
 Sitio estático hecho con [Astro](https://astro.build), listo para publicar gratis en Vercel.
 
 ## Probar en tu computadora
