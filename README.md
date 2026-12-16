@@ -1,6 +1,6 @@
 # PyWeekend XIX · Leyendas del Ecuador en Godot
 
-Vitrina web de los juegos creados desde cero en Godot por estudiantes de Fundamentos de Programación
+Vitrina web de los juegos creados desde cero en Godot por estudiantes de Fundamentos de Programación de la ESPOL
 durante las 3 semanas de la 19.ª edición de PyWeekend.
 Sitio estático hecho con [Astro](https://astro.build), listo para publicar gratis en Vercel.
 
@@ -33,7 +33,7 @@ en la tarjeta y en la ficha del juego.
 ### Columnas de `juegos.csv`
 
 - `leyenda`: el `slug` de una leyenda de `leyendas.ts` (`cantuna`, `el-tintin`, `dama-tapada`, `llanganates`,
-  `etsa-iwia`, `descabezado`, `chuzalongo`, `maria-angula`, `por-revelar`).
+  `etsa-iwia`, `descabezado`, `chuzalongo`, `maria-angula`, `la-tunda`, `por-revelar`).
 - `integrantes`: usuarios de Instagram separados por `;`. Los que no parecen usuarios válidos se muestran como texto sin enlace.
 - `descarga_mb`: tamaño aproximado del juego (se muestra para avisar antes de cargarlo).
 

@@ -15,7 +15,7 @@ interface Props {
 
 const {
   titulo,
-  descripcion = 'Videojuegos creados desde cero en Godot por estudiantes de Fundamentos de Programación durante 3 semanas, en la 19.ª edición de PyWeekend. Inspirados en leyendas urbanas del Ecuador.',
+  descripcion = 'Videojuegos creados desde cero en Godot por estudiantes de Fundamentos de Programación de la ESPOL durante 3 semanas, en la 19.ª edición de PyWeekend. Inspirados en leyendas urbanas del Ecuador.',
 } = Astro.props;
 
 const tituloCompleto = titulo ? `${titulo} · PyWeekend XIX` : 'PyWeekend XIX · Leyendas del Ecuador en Godot';
@@ -75,7 +75,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
         <div>
           <p class="pie__marca">PyWeekend XIX · Edición 19</p>
           <p class="pie__texto">
-            Juegos creados desde cero por estudiantes de Fundamentos de Programación con <a href="https://godotengine.org" target="_blank" rel="noopener">Godot Engine</a>.
+            Juegos creados desde cero por estudiantes de Fundamentos de Programación de la ESPOL con <a href="https://godotengine.org" target="_blank" rel="noopener">Godot Engine</a>.
             Cada juego pertenece a su equipo.
           </p>
         </div>

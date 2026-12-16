@@ -40,12 +40,12 @@ const slugs = juegos.map((j) => j.slug);
 
     <div class="contenedor hero__info">
       <div>
-        <p class="hud hero__kicker">Fundamentos de Programación · Hecho en Godot</p>
+        <p class="hud hero__kicker">ESPOL · Fundamentos de Programación · Hecho en Godot</p>
         <h1 id="titulo-hero">
           Leyendas del Ecuador, <span>convertidas en videojuegos</span>
         </h1>
         <p class="hero__bajada">
-          Durante 3 semanas, {juegos.length} equipos de estudiantes de Fundamentos de Programación tomaron los mitos
+          Durante 3 semanas, {juegos.length} equipos de estudiantes de Fundamentos de Programación de la ESPOL tomaron los mitos
           que nos contaban de niños y, desde cero, los convirtieron en juegos que puedes jugar aquí mismo, desde tu
           navegador.
         </p>
@@ -58,7 +58,7 @@ const slugs = juegos.map((j) => j.slug);
       <dl class="stats px-caja" aria-label="La edición en números">
         <div class="stats__barra" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="stat"><dt class="hud">Juegos</dt><dd>{juegos.length}</dd></div>
-        <div class="stat"><dt class="hud">Leyendas</dt><dd>{leyendasReales}+</dd></div>
+        <div class="stat"><dt class="hud">Leyendas</dt><dd>{leyendasReales}{conteo.has('por-revelar') ? '+' : ''}</dd></div>
         <div class="stat"><dt class="hud">Motor</dt><dd>Godot</dd></div>
         <div class="stat"><dt class="hud">Semanas</dt><dd>3</dd></div>
       </dl>
@@ -130,7 +130,8 @@ const slugs = juegos.map((j) => j.slug);
     <div class="acerca">
       <div class="acerca__texto">
         <p>
-          PyWeekend es la competencia de los estudiantes de <strong>Fundamentos de Programación</strong>. En su
+          PyWeekend es la competencia de los estudiantes de <strong>Fundamentos de Programación</strong> de la
+          <strong>ESPOL</strong>. En su
           <strong>19.ª edición</strong>, los equipos tuvieron <strong>3 semanas</strong> para crear desde cero un
           videojuego con el motor <strong>Godot</strong> inspirado en las <strong>leyendas urbanas del
           Ecuador</strong>.
