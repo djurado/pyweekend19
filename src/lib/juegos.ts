@@ -17,6 +17,7 @@ export interface Juego {
   linkReel?: string;
   reelEmbed?: string;
   integrantes: Integrante[];
+  finalista: boolean;
   premio?: string;
   descargaMb?: number;
 }
@@ -60,6 +61,7 @@ export const juegos: Juego[] = filas.map((f) => {
     linkReel,
     reelEmbed: linkReel ? embedInstagram(linkReel) : undefined,
     integrantes: integrantes(f.integrantes ?? ''),
+    finalista: /^(s[ií]|x|1|true)$/i.test(f.finalista ?? ''),
     premio: f.premio || undefined,
     descargaMb: f.descarga_mb ? Number(f.descarga_mb) : undefined,
   };

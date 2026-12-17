@@ -20,6 +20,10 @@ const leyendasUsadas = leyendas
   });
 const leyendasReales = leyendasUsadas.filter((l) => l.slug !== 'por-revelar').length;
 const slugs = juegos.map((j) => j.slug);
+
+// Si hay finalistas, la galería arranca mostrando solo a ellos.
+const nFinalistas = juegos.filter((j) => j.finalista).length;
+const filtroDefecto = nFinalistas > 0 ? 'finalistas' : 'todas';
 ---
 
 <Base>
@@ -73,8 +77,15 @@ const slugs = juegos.map((j) => j.slug);
       destino elija por ti.
     </p>
 
-    <div class="filtros" role="toolbar" aria-label="Filtrar juegos por leyenda">
-      <button type="button" class="filtro chip" aria-pressed="true" data-filtro="todas">
+    <div class="filtros" role="toolbar" aria-label="Filtrar juegos" data-defecto={filtroDefecto}>
+      {
+        nFinalistas > 0 && (
+          <button type="button" class="filtro filtro--finalistas chip" aria-pressed="true" data-filtro="finalistas">
+            ★ Finalistas <span class="filtro__n hud">{nFinalistas}</span>
+          </button>
+        )
+      }
+      <button type="button" class="filtro chip" aria-pressed={String(filtroDefecto === 'todas')} data-filtro="todas">
         Todas <span class="filtro__n hud">{juegos.length}</span>
       </button>
       {
@@ -88,10 +99,12 @@ const slugs = juegos.map((j) => j.slug);
         ? Juego al azar
       </button>
     </div>
-    <p class="sr-only" aria-live="polite" id="estado-filtro"></p>
+    <p class="estado hud" aria-live="polite" id="estado-filtro">
+      {nFinalistas > 0 ? `Mostrando los ${nFinalistas} finalistas de ${juegos.length} juegos` : `${juegos.length} juegos`}
+    </p>
 
     <ul class="rejilla" id="rejilla">
-      {juegos.map((j, i) => <GameCard juego={j} nivel={i + 1} />)}
+      {juegos.map((j, i) => <GameCard juego={j} nivel={i + 1} oculto={filtroDefecto === 'finalistas' && !j.finalista} />)}
     </ul>
   </section>
 
@@ -158,19 +171,29 @@ const slugs = juegos.map((j) => j.slug);
   const botones = document.querySelectorAll<HTMLButtonElement>('.filtro');
   const tarjetas = document.querySelectorAll<HTMLLIElement>('#rejilla .tarjeta');
   const estado = document.getElementById('estado-filtro');
+  const defecto = document.querySelector<HTMLElement>('.filtros')?.dataset.defecto ?? 'todas';
+  const total = tarjetas.length;
 
   function filtrar(slug: string, actualizarUrl = true) {
     let visibles = 0;
     tarjetas.forEach((t) => {
-      const mostrar = slug === 'todas' || t.dataset.leyenda === slug;
+      const mostrar =
+        slug === 'todas' || (slug === 'finalistas' ? t.dataset.finalista === 'true' : t.dataset.leyenda === slug);
       t.hidden = !mostrar;
       if (mostrar) visibles++;
     });
     botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === slug)));
-    if (estado) estado.textContent = `${visibles} ${visibles === 1 ? 'juego' : 'juegos'}`;
+    if (estado) {
+      estado.textContent =
+        slug === 'todas'
+          ? `${total} juegos`
+          : slug === 'finalistas'
+            ? `Mostrando los ${visibles} finalistas de ${total} juegos`
+            : `Mostrando ${visibles} de ${total} juegos`;
+    }
     if (actualizarUrl) {
       const url = new URL(location.href);
-      if (slug === 'todas') url.searchParams.delete('leyenda');
+      if (slug === defecto) url.searchParams.delete('leyenda');
       else url.searchParams.set('leyenda', slug);
       history.replaceState(null, '', url);
     }
@@ -339,6 +362,22 @@ const slugs = juegos.map((j) => j.slug);
       -2px 0 0 0 var(--oro),
       2px 0 0 0 var(--oro),
       0 5px 0 0 var(--madera-oscura);
+  }
+  .filtro--finalistas {
+    --c: var(--oro);
+  }
+  .filtro--finalistas[aria-pressed='true'] {
+    box-shadow:
+      0 -2px 0 0 var(--oro),
+      0 2px 0 0 var(--oro),
+      -2px 0 0 0 var(--oro),
+      2px 0 0 0 var(--oro),
+      0 5px 0 0 var(--madera-oscura),
+      0 0 18px 2px #ffcc2e66;
+  }
+  .estado {
+    margin: -1.25rem 0 2rem;
+    color: var(--texto-suave);
   }
   .filtro__n {
     opacity: 0.75;

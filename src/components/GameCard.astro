@@ -5,17 +5,31 @@ import PixelIcon from './PixelIcon.astro';
 interface Props {
   juego: Juego;
   nivel: number;
+  oculto?: boolean;
 }
 
-const { juego, nivel } = Astro.props;
+const { juego, nivel, oculto = false } = Astro.props;
 const { leyenda } = juego;
 ---
 
-<li class="tarjeta" data-leyenda={leyenda.slug} style={`--tono: ${leyenda.tono}`}>
+<li
+  class:list={['tarjeta', { 'tarjeta--finalista': juego.finalista }]}
+  data-leyenda={leyenda.slug}
+  data-finalista={String(juego.finalista)}
+  hidden={oculto}
+  style={`--tono: ${leyenda.tono}`}
+>
   <a class="tarjeta__enlace" href={`/juegos/${juego.slug}/`}>
     <div class="portada" aria-hidden="true">
       <span class="portada__nivel hud">Nivel {String(nivel).padStart(2, '0')}</span>
-      {juego.premio && <span class="portada__premio hud">★ {juego.premio}</span>}
+      {
+        (juego.finalista || juego.premio) && (
+          <span class="portada__insignias">
+            {juego.premio && <span class="insignia insignia--premio hud">★ {juego.premio}</span>}
+            {juego.finalista && <span class="insignia hud">★ Finalista</span>}
+          </span>
+        )
+      }
       <PixelIcon leyenda={leyenda} size={112} class="portada__icono" />
       <div class="portada__suelo"></div>
       <span class="portada__jugar"><span class="tri"></span>Jugar</span>
@@ -107,14 +121,34 @@ const { leyenda } = juego;
     z-index: 2;
     color: var(--texto-suave);
   }
-  .portada__premio {
+  .portada__insignias {
     position: absolute;
     top: 0.6rem;
     right: 0.6rem;
     z-index: 2;
-    padding: 0.45em 0.6em;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+  }
+  .insignia {
+    padding: 0.5em 0.65em 0.4em;
     color: var(--noche-950);
     background: var(--oro);
+    box-shadow: 0 3px 0 0 var(--madera-oscura);
+  }
+  .insignia--premio {
+    color: #fff;
+    background: var(--ec-rojo);
+  }
+
+  /* finalistas: borde dorado y brillo suave */
+  .tarjeta--finalista .tarjeta__enlace {
+    --borde: color-mix(in srgb, var(--oro) 70%, var(--noche-600));
+  }
+  .tarjeta--finalista .tarjeta__enlace:hover,
+  .tarjeta--finalista .tarjeta__enlace:focus-visible {
+    --borde: var(--oro);
   }
 
   .portada__jugar {

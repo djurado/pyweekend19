@@ -1,18 +1,18 @@
-id,slug,titulo,equipo,leyenda,link_juego,link_reel,integrantes,premio,descarga_mb
-1,the-last-stone,The Last Stone,Star Trials,cantuna,https://jjzc4.github.io/The-Last-Stone1.4.3/,https://www.instagram.com/p/Dg7ugyaJeeR/,juanzambranoc_; jordancrzzz; juan_p_balon; hillakr19,,137
-2,el-tintin,El Tintín,PyKappa,el-tintin,https://nikobntz.github.io/PyKappa/,https://www.instagram.com/p/Dg7ufrnp-HE/,niko_bntz; sebaszzps; teranmaiteale24,,51
-3,tras-el-velo,Tras el velo,MitoByte,dama-tapada,https://stefania-04.github.io/Tras_el_velo/,https://www.instagram.com/p/Dg78EGepJaV/,steff._.m4,,37
-4,llanganates-el-secreto-de-ruminahui,Llanganates: El secreto de Rumiñahui,PixelPy,llanganates,https://moisess-hub.github.io/Llanganates-el-secreto-de-ruminahui-version-completa/,https://www.instagram.com/p/Dg7uf0-p_8I/,vitov_v22; domie_eee; eliza_21c; moisesse_,,70
-5,etsa-y-el-demonio-iwia,Etsa y el demonio Iwia,Pluma Viva,etsa-iwia,https://lisneirytorres.github.io/etsa-iwia/,https://www.instagram.com/p/Dg7ugY3ptjG/,lisneirytorres; germain_garcia.08; sr_conan9,,41
-6,atrapados-en-la-leyenda,Atrapados en la Leyenda,PyEnigma,cantuna,https://epages2000.github.io/PyEnigma/,https://www.instagram.com/p/Dg7uax5pugZ/,pages_xe; pamela_garz; pyenigma4,,84
-7,el-descabezado,El Descabezado,Pypro,descabezado,https://vargasmendoza1306-cloud.github.io/el-descabezado/,https://www.instagram.com/p/Dg7ubYAprqm/,,,72
-8,chuzalongo,Chuzalongo,Los Toñitos,chuzalongo,https://diego2020-b.github.io/chuzalongo-juego/,https://www.instagram.com/p/Dg7uczKpeb4/,annie.lvv; diegba07; star.pao._.mar,,70
-9,la-ultima-piedra-mogul,La última piedra,Mogul,cantuna,https://maeduxx10mgh.github.io/Gamepyweekend.github.io/,https://www.instagram.com/p/Dg7uaPiJZeI/,matias_ortizvilla; alf.latte; iam_luisitoplx,,41
-10,el-juicio-de-la-ultima-piedra,El Juicio de la Última Piedra,Pixel_Legends.exe,cantuna,https://byron-larreategui.github.io/Cantunia-El-Juicio-de-la-Ultima-Piedra-/,https://www.instagram.com/p/Dg78IWEpGaz/,byron.larreategui; kris.salazar1; fany_chambieta; Sebastian B.Garcia,,99
-11,devoradora-de-memorias,Devoradora de memorias,Cyberestafadores,la-tunda,https://1raquel-villa.github.io/PyWeekend/,https://www.instagram.com/p/Dg7vY22JMvd/,aris_anahy; louis.ny07; sorianoirrazabal; 𝔍𝔡𝔯𝔢𝔰ℭ𝔄🔸⚜️,,124
-12,puchukay-rumi,Puchukay Rumi,Hawari,cantuna,https://chelcea2006-debug.github.io/Puchukay_Rumi/,https://www.instagram.com/p/Dg78FDipRJU/,chelcea.5; joshua_vizu; im.snaijder; Samperoula,,42
-13,la-piedra-del-alba,La Piedra del Alba,Las Leyendas,cantuna,https://davidfernandezaro-cloud.github.io/Cantuna-_La-Piedra-del-Alba/,https://www.instagram.com/p/Dg78C82J-er/,davidfernandez7047; talyyyyyyyyy_y; saamu.wav; sntgr_540,,52
-14,la-ultima-piedra-wakani,La Última Piedra,Wakani Studio,cantuna,https://josuesuper20.github.io/La_ultima_piedra/,https://www.instagram.com/p/Dg78Hyypb1T/,,,114
-15,maria-angula,María Angula,Anacondas del Guayas,maria-angula,https://irom08.github.io/maria-angula/,https://www.instagram.com/p/Dg78Ea9J3dO/,irom08; mellie_pz,,38
-16,la-leyenda-del-cantuna,La leyenda del Cantuña,Bug Hunters,cantuna,https://kronossdev.github.io/La-leyenda-del-Cantuna/,https://www.instagram.com/p/Dg78Dp3J95V/,hattyred15; yerallsss; imnot_aqm,,47
-17,cantuna-el-pacto-de-medianoche,Cantuña: El pacto de medianoche,Ctrl+Z Cantuña,cantuna,https://julianquizhpi0.github.io/Cantuna-preview-level-1_2/,https://www.instagram.com/p/Dg78C5tJECW/,julian_quizhpi.m; vy__k4; figue_20h; stevenfl06,,44
+id,slug,titulo,equipo,leyenda,link_juego,link_reel,integrantes,finalista,premio,descarga_mb
+1,the-last-stone,The Last Stone,Star Trials,cantuna,https://jjzc4.github.io/The-Last-Stone1.4.3/,https://www.instagram.com/p/Dg7ugyaJeeR/,juanzambranoc_; jordancrzzz; juan_p_balon; hillakr19,,,137
+2,el-tintin,El Tintín,PyKappa,el-tintin,https://nikobntz.github.io/PyKappa/,https://www.instagram.com/p/Dg7ufrnp-HE/,niko_bntz; sebaszzps; teranmaiteale24,,,51
+3,tras-el-velo,Tras el velo,MitoByte,dama-tapada,https://stefania-04.github.io/Tras_el_velo/,https://www.instagram.com/p/Dg78EGepJaV/,steff._.m4,,,37
+4,llanganates-el-secreto-de-ruminahui,Llanganates: El secreto de Rumiñahui,PixelPy,llanganates,https://moisess-hub.github.io/Llanganates-el-secreto-de-ruminahui-version-completa/,https://www.instagram.com/p/Dg7uf0-p_8I/,vitov_v22; domie_eee; eliza_21c; moisesse_,si,,70
+5,etsa-y-el-demonio-iwia,Etsa y el demonio Iwia,Pluma Viva,etsa-iwia,https://lisneirytorres.github.io/etsa-iwia/,https://www.instagram.com/p/Dg7ugY3ptjG/,lisneirytorres; germain_garcia.08; sr_conan9,si,,41
+6,atrapados-en-la-leyenda,Atrapados en la Leyenda,PyEnigma,cantuna,https://epages2000.github.io/PyEnigma/,https://www.instagram.com/p/Dg7uax5pugZ/,pages_xe; pamela_garz; pyenigma4,,,84
+7,el-descabezado,El Descabezado,Pypro,descabezado,https://vargasmendoza1306-cloud.github.io/el-descabezado/,https://www.instagram.com/p/Dg7ubYAprqm/,,,,72
+8,chuzalongo,Chuzalongo,Los Toñitos,chuzalongo,https://diego2020-b.github.io/chuzalongo-juego/,https://www.instagram.com/p/Dg7uczKpeb4/,annie.lvv; diegba07; star.pao._.mar,,,70
+9,la-ultima-piedra-mogul,La última piedra,Mogul,cantuna,https://maeduxx10mgh.github.io/Gamepyweekend.github.io/,https://www.instagram.com/p/Dg7uaPiJZeI/,matias_ortizvilla; alf.latte; iam_luisitoplx,si,,41
+10,el-juicio-de-la-ultima-piedra,El Juicio de la Última Piedra,Pixel_Legends.exe,cantuna,https://byron-larreategui.github.io/Cantunia-El-Juicio-de-la-Ultima-Piedra-/,https://www.instagram.com/p/Dg78IWEpGaz/,byron.larreategui; kris.salazar1; fany_chambieta; Sebastian B.Garcia,,,99
+11,devoradora-de-memorias,Devoradora de memorias,Cyberestafadores,la-tunda,https://1raquel-villa.github.io/PyWeekend/,https://www.instagram.com/p/Dg7vY22JMvd/,aris_anahy; louis.ny07; sorianoirrazabal; 𝔍𝔡𝔯𝔢𝔰ℭ𝔄🔸⚜️,si,,124
+12,puchukay-rumi,Puchukay Rumi,Hawari,cantuna,https://chelcea2006-debug.github.io/Puchukay_Rumi/,https://www.instagram.com/p/Dg78FDipRJU/,chelcea.5; joshua_vizu; im.snaijder; Samperoula,,,42
+13,la-piedra-del-alba,La Piedra del Alba,Las Leyendas,cantuna,https://davidfernandezaro-cloud.github.io/Cantuna-_La-Piedra-del-Alba/,https://www.instagram.com/p/Dg78C82J-er/,davidfernandez7047; talyyyyyyyyy_y; saamu.wav; sntgr_540,,,52
+14,la-ultima-piedra-wakani,La Última Piedra,Wakani Studio,cantuna,https://josuesuper20.github.io/La_ultima_piedra/,https://www.instagram.com/p/Dg78Hyypb1T/,,,,114
+15,maria-angula,María Angula,Anacondas del Guayas,maria-angula,https://irom08.github.io/maria-angula/,https://www.instagram.com/p/Dg78Ea9J3dO/,irom08; mellie_pz,si,,38
+16,la-leyenda-del-cantuna,La leyenda del Cantuña,Bug Hunters,cantuna,https://kronossdev.github.io/La-leyenda-del-Cantuna/,https://www.instagram.com/p/Dg78Dp3J95V/,hattyred15; yerallsss; imnot_aqm,,,47
+17,cantuna-el-pacto-de-medianoche,Cantuña: El pacto de medianoche,Ctrl+Z Cantuña,cantuna,https://julianquizhpi0.github.io/Cantuna-preview-level-1_2/,https://www.instagram.com/p/Dg78C5tJECW/,julian_quizhpi.m; vy__k4; figue_20h; stevenfl06,si,,44

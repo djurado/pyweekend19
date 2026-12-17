@@ -40,6 +40,7 @@ const otrosDeLaLeyenda = juegos.filter((j) => j.leyenda.slug === leyenda.slug &&
       <div class="cabecera__meta">
         <span class="equipo">Equipo <strong>{juego.equipo}</strong></span>
         <a class="chip hud" style={`--c: ${leyenda.tono}`} href={`/?leyenda=${leyenda.slug}#juegos`}>{leyenda.nombre}</a>
+        {juego.finalista && <a class="premio hud" href="/#juegos">★ Finalista</a>}
         {juego.premio && <span class="premio hud">★ {juego.premio}</span>}
       </div>
     </header>
@@ -244,6 +245,7 @@ const otrosDeLaLeyenda = juegos.filter((j) => j.leyenda.slug === leyenda.slug &&
     color: var(--texto);
   }
   .premio {
+    text-decoration: none;
     padding: 0.5em 0.7em;
     color: var(--noche-950);
     background: var(--oro);
